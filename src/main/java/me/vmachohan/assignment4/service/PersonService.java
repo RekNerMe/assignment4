@@ -13,12 +13,11 @@ import java.util.List;
 @Service
 public class PersonService {
     private final List<Person> personRepo = new ArrayList<>();
-
+    private long nextId = 1;
 
     public PersonService(){
-
-        personRepo.add(new Student(1L, "Alice", "a@mail.com", List.of("Math")));
-        personRepo.add(new Teacher(2L, "Bob", "b@mail.com", List.of("Physics")));
+        add(new Student("Alice", "a@mail.com", List.of("Math")));
+        add(new Teacher( "Bob", "b@mail.com", List.of("Physics")));
     }
 
     public List<Person> getAll() {
@@ -27,25 +26,9 @@ public class PersonService {
 
     public Person add(Person p)
     {
-        if (p.getId() == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "ID is required"
-            );
-        }
-
-        if (isExist(p.getId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Person already exists"
-            );
-        }
-
+        p.setId(nextId++);
         personRepo.add(p);
         return p;
-    }
-
-    private boolean isExist(Long id) {
-        return personRepo.stream()
-                .anyMatch(p -> p.getId().equals(id));
     }
 
     public void delete(Long id) {
@@ -56,6 +39,8 @@ public class PersonService {
         return personRepo.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst()
-                .orElse(null);
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Person not found")
+                );
     }
 }
