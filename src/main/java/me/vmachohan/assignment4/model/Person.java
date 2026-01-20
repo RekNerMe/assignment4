@@ -1,54 +1,31 @@
 package me.vmachohan.assignment4.model;
 
+
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import tools.jackson.databind.PropertyNamingStrategies;
-import tools.jackson.databind.annotation.JsonNaming;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@JsonNaming(PropertyNamingStrategies.KebabCaseStrategy.class)
-//creating property type to identify what kind of obj it is
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.PROPERTY,
-        property = "type")
+        property = "type"
+)
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = Student.class, name = "STUDENT"),
-        @JsonSubTypes.Type(value = Teacher.class, name = "TEACHER")
+        @JsonSubTypes.Type(value = Student.class, name = "student"),
+        @JsonSubTypes.Type(value = Teacher.class, name = "teacher")
 })
-public abstract class Person {
+public abstract class Person{
     private Long id;
+    @NotBlank(message="Person without name is not a person")
     private String name;
-    private int age;
+    @Email
+    private String email;
 
-    Person() {
-    }
-
-    Person(String name, int age) {
-        this.name = name;
-        this.age = age;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
 }
