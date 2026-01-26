@@ -1,5 +1,6 @@
 package me.vmachohan.assignment4.controller;
 
+import jakarta.validation.Valid;
 import me.vmachohan.assignment4.model.Person;
 import me.vmachohan.assignment4.service.PersonService;
 import org.springframework.web.bind.annotation.*;
@@ -7,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/person")
+@RequestMapping("/persons")
 public class PersonController {
 
     private final PersonService service;
@@ -27,7 +28,7 @@ public class PersonController {
     }
 
     @PostMapping
-    public Person add(@RequestBody Person p) {
+    public Person add(@Valid @RequestBody Person p) {
         return service.add(p);
     }
 
