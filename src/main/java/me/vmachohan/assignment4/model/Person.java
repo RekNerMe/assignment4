@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import me.vmachohan.assignment4.repository.PersonRepository;
 
@@ -15,15 +16,7 @@ import me.vmachohan.assignment4.repository.PersonRepository;
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @NoArgsConstructor
-@JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.PROPERTY,
-        property = "type"
-)
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = Student.class, name = "student"),
-        @JsonSubTypes.Type(value = Teacher.class, name = "teacher")
-})
+@Getter
 public abstract class Person{
     private @Id  @GeneratedValue(strategy = GenerationType.AUTO) Long id;
     @NotBlank(message="Person without name is not a person")

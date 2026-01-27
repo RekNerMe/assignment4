@@ -7,8 +7,8 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "type": "teacher",
-  "name": "Bob",
-  "email": "bob@mail.com",
-  "subjects": ["Physics"]
+  "type": "student",
+  "name": "John",
+  "email": "john@mail.com",
+  "subjects": ["Physics", "M ath"]
 }

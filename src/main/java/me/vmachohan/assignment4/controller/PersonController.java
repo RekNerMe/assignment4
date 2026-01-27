@@ -1,6 +1,8 @@
 package me.vmachohan.assignment4.controller;
 
 import jakarta.validation.Valid;
+import me.vmachohan.assignment4.dto.PersonRequest;
+import me.vmachohan.assignment4.dto.PersonResponse;
 import me.vmachohan.assignment4.model.Person;
 import me.vmachohan.assignment4.service.PersonService;
 import org.springframework.web.bind.annotation.*;
@@ -18,17 +20,17 @@ public class PersonController {
     }
 
     @GetMapping
-    public List<Person> all() {
+    public List<PersonResponse> all() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public Person getById(@PathVariable Long id){
+    public PersonResponse getById(@PathVariable Long id){
         return service.getPerson(id);
     }
 
     @PostMapping
-    public Person add(@Valid @RequestBody Person p) {
+    public PersonResponse add(@Valid @RequestBody PersonRequest p) {
         return service.add(p);
     }
 

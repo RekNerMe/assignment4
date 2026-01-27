@@ -9,6 +9,9 @@
 
 
     <root>
-        <appender-ref ref="STDOUT" />
+        <appender-ref ref="STDOUT"/>
     </root>
+    <logger name="me.vmachohan" level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </logger>
 </configuration>
