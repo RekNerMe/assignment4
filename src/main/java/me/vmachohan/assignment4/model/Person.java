@@ -14,7 +14,6 @@ import me.vmachohan.assignment4.repository.PersonRepository;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@Data
 @NoArgsConstructor
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
